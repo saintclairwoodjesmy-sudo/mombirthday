@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday 🎉</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- Matrix canvas background -->
+  <canvas id="matrixCanvas"></canvas>
+
+  <!-- =================== SCREEN 1: START =================== -->
+  <section id="startScreen" class="screen active">
+    <div class="start-content">
+      <div class="title-glow">🎉 Happy Birthday 🎉</div>
+      <input type="text" id="nameInput" placeholder="Enter your name..." maxlength="30" />
+      <button id="startBtn" onclick="startExperience()">Begin ✨</button>
+    </div>
+  </section>
+
+  <!-- =================== SCREEN 2: COUNTDOWN =================== -->
+  <section id="countdownScreen" class="screen">
+    <div id="countdownNumber" class="countdown-number">3</div>
+  </section>
+
+  <!-- =================== SCREEN 3: BIRTHDAY REVEAL =================== -->
+  <section id="birthdayScreen" class="screen">
+    <div id="wordReveal" class="word-reveal">
+      <span id="word1" class="reveal-word">HAPPY</span>
+      <span id="word2" class="reveal-word">BIRTHDAY</span>
+      <span id="word3" class="reveal-word">TO YOU 🎉</span>
+    </div>
+    <div id="personalMsg" class="personal-msg"></div>
+    <div id="stickerWrap" class="sticker-wrap">
+      <img src="sticker.gif" alt="birthday sticker" id="birthdaySticker" />
+    </div>
+  </section>
+
+  <!-- =================== SCREEN 4: HEART GALLERY =================== -->
+  <section id="galleryScreen" class="screen">
+    <h2 class="gallery-title">A Heart Full of Memories 💖</h2>
+    <div id="heartGallery" class="heart-gallery">
+      <!-- Photos injected by JS -->
+    </div>
+    <p class="gallery-hint">Tap any photo ✨</p>
+  </section>
+
+  <!-- =================== POPUP / CARD =================== -->
+  <div id="popup" class="popup-overlay" onclick="closePopup(event)">
+    <div class="popup-card">
+      <div class="popup-inner">
+        <div class="popup-images">
+          <img src="extra1.jpg" alt="memory 1" class="popup-img" />
+          <img src="extra2.jpg" alt="memory 2" class="popup-img" />
+        </div>
+        <p class="popup-msg" id="popupMsg"></p>
+        <button class="popup-close" onclick="forceClosePopup()">Close ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================== HEART PARTICLES CONTAINER =================== -->
+  <div id="heartsContainer"></div>
+
+  <!-- =================== AUDIO =================== -->
+  <audio id="bgMusic" src="music.mp3" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>
